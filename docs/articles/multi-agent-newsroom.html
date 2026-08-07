@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>How a Multi-Agent Editorial Pipeline Produces Trustworthy Tech News | Tidqom</title>
+<meta name="description" content="The exact agent roles behind Tidqom — research, writer, fact-checker, SEO — how they hand off, and why claim-to-source binding is the step that makes AI-assisted journalism trustworthy."/>
+<meta name="keywords" content="multi-agent content pipeline, AI journalism, fact checking agent, AI newsroom workflow, LLM editorial pipeline, trustworthy AI content, Tidqom"/>
+<meta name="author" content="Majid Al-Sakani"/>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"/>
+<link rel="canonical" href="https://majid-alsakani.github.io/tidqom/articles/multi-agent-newsroom.html"/>
+
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="How a Multi-Agent Editorial Pipeline Produces Trustworthy Tech News | Tidqom"/>
+<meta property="og:description" content="The exact agent roles behind Tidqom — research, writer, fact-checker, SEO — how they hand off, and why claim-to-source binding is the step that makes AI-assisted journalism trustworthy."/>
+<meta property="og:url" content="https://majid-alsakani.github.io/tidqom/articles/multi-agent-newsroom.html"/>
+<meta property="og:site_name" content="Tidqom"/>
+<meta property="og:image" content="https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="How a Multi-Agent Editorial Pipeline Produces Trustworthy Tech News | Tidqom"/>
+<meta name="twitter:description" content="The exact agent roles behind Tidqom — research, writer, fact-checker, SEO — how they hand off, and why claim-to-source binding is the step that makes AI-assisted journalism trustworthy."/>
+<meta name="twitter:image" content="https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"/>
+<link rel="stylesheet" href="../assets/style.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How a Multi-Agent Editorial Pipeline Produces Trustworthy Tech News", "description": "The exact agent roles behind Tidqom — research, writer, fact-checker, SEO — how they hand off, and why claim-to-source binding is the step that makes AI-assisted journalism trustworthy.", "inLanguage": "en", "datePublished": "2026-08-07", "dateModified": "2026-08-07", "mainEntityOfPage": "https://majid-alsakani.github.io/tidqom/articles/multi-agent-newsroom.html", "image": "https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg", "author": {"@type": "Person", "name": "Majid Al-Sakani", "url": "https://github.com/majid-alsakani"}, "publisher": {"@type": "Organization", "name": "Tidqom", "logo": {"@type": "ImageObject", "url": "https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tidqom", "item": "https://majid-alsakani.github.io/tidqom/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://majid-alsakani.github.io/tidqom/articles.html"}, {"@type": "ListItem", "position": 3, "name": "How a Multi-Agent Editorial Pipeline Produces Trustworthy Tech News", "item": "https://majid-alsakani.github.io/tidqom/articles/multi-agent-newsroom.html"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../index.html">TID<span>QOM</span></a><nav><a href="../index.html">Overview</a><a href="../index.html#architecture">Architecture</a><a href="../case-study.html">Case Study</a><a href="../articles.html">Articles</a><a href="../ar/index.html">العربية</a><a href="https://tidqom.com/">Live Site</a></nav><button class="toggle" aria-label="theme">🌓</button></div></header>
+<div class="wrap"><article class="post"><h1>How a multi-agent editorial pipeline produces trustworthy tech news</h1>
+<p class="lead">Single-prompt article generation produces confident nonsense. Splitting the job across agents with narrow contracts is what makes the output publishable.</p>
+<h2>1. The research agent owns evidence, not prose</h2>
+<p>The first agent never writes a sentence of the article. Its only output is an evidence set: source URLs, extracted quotes, dates, version numbers and figures. Keeping it away from prose removes the incentive to smooth over a gap in the sources.</p>
+<h2>2. The writer agent may only use what exists</h2>
+<p>The writer receives the evidence set and the house voice constraints — short sentences, no marketing adjectives, no unsourced superlatives. It cannot browse. Anything it wants to assert must already be in the evidence set, or it must leave a gap marker.</p>
+<h2>3. The fact-check agent is adversarial by design</h2>
+<p>This is the stage that matters. It walks every sentence containing a number, a name, a date or an attribution and tries to bind it to a specific item in the evidence set. Unbound claims are deleted or sent back, not softened. An agent rewarded for finding faults behaves very differently from one rewarded for agreeing.</p>
+<h2>4. The SEO agent structures, it does not stuff</h2>
+<p>Title under 60 characters with the primary term, description under 160, an <code>Article</code> JSON-LD block, breadcrumb schema, entity extraction and internal links to related coverage. It never rewrites body copy — separating structure from substance keeps keyword pressure out of the prose.</p>
+<h2>5. A human holds the publish button</h2>
+<p>Every story ends at an editor. The pipeline's job is to make that review cheap and fast, not to eliminate it. Automation that removes the last human is how a publication loses trust in a single bad week.</p>
+<h2>Why this ranks</h2>
+<p>Search engines reward pages that satisfy the query and sites that demonstrate topical depth. Claim-to-source binding gets you the first; the entity graph described in the <a href="../case-study.html">Tidqom case study</a> gets you the second.</p><p style="margin-top:34px"><a class="btn" href="../articles.html">← All articles</a> <a class="btn primary" href="https://tidqom.com/">tidqom.com</a></p></article></div>
+<footer><div class="wrap">© 2026 <strong>Majid Al-Sakani</strong> — Tidqom platform documentation & engineering · <a href="https://github.com/majid-alsakani/tidqom">GitHub</a> · <a href="https://tidqom.com/">tidqom.com</a></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

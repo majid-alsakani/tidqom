@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Case Study: Building Tidqom — A Bilingual AI Newsroom Engineered for Search</title>
+<meta name="description" content="How Tidqom was engineered: a multi-agent editorial pipeline, claim-to-source fact checking, an entity graph and bilingual EN/AR SEO that turns 145 articles into one topical cluster."/>
+<meta name="keywords" content="Tidqom case study, AI newsroom architecture, multi-agent content pipeline, bilingual SEO, entity graph SEO, Arabic technology publishing, Majid Al-Sakani case study"/>
+<meta name="author" content="Majid Al-Sakani"/>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"/>
+<link rel="canonical" href="https://majid-alsakani.github.io/tidqom/case-study.html"/>
+
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Case Study: Building Tidqom — A Bilingual AI Newsroom Engineered for Search"/>
+<meta property="og:description" content="How Tidqom was engineered: a multi-agent editorial pipeline, claim-to-source fact checking, an entity graph and bilingual EN/AR SEO that turns 145 articles into one topical cluster."/>
+<meta property="og:url" content="https://majid-alsakani.github.io/tidqom/case-study.html"/>
+<meta property="og:site_name" content="Tidqom"/>
+<meta property="og:image" content="https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Case Study: Building Tidqom — A Bilingual AI Newsroom Engineered for Search"/>
+<meta name="twitter:description" content="How Tidqom was engineered: a multi-agent editorial pipeline, claim-to-source fact checking, an entity graph and bilingual EN/AR SEO that turns 145 articles into one topical cluster."/>
+<meta name="twitter:image" content="https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"/>
+<link rel="stylesheet" href="assets/style.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Case Study: Building Tidqom — A Bilingual AI Newsroom Engineered for Search", "description": "Engineering breakdown of the Tidqom bilingual AI newsroom.", "inLanguage": "en", "datePublished": "2026-08-07", "dateModified": "2026-08-07", "mainEntityOfPage": "https://majid-alsakani.github.io/tidqom/case-study.html", "image": "https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg", "author": {"@type": "Person", "name": "Majid Al-Sakani", "url": "https://github.com/majid-alsakani"}, "publisher": {"@type": "Organization", "name": "Tidqom", "logo": {"@type": "ImageObject", "url": "https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tidqom Platform", "item": "https://majid-alsakani.github.io/tidqom/"}, {"@type": "ListItem", "position": 2, "name": "Case Study", "item": "https://majid-alsakani.github.io/tidqom/case-study.html"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="index.html">TID<span>QOM</span></a><nav><a href="index.html">Overview</a><a href="index.html#architecture">Architecture</a><a href="case-study.html">Case Study</a><a href="articles.html">Articles</a><a href="ar/index.html">العربية</a><a href="https://tidqom.com/">Live Site</a></nav><button class="toggle" aria-label="theme">🌓</button></div></header>
+
+<div class="wrap"><article class="post">
+<h1>Case study: engineering Tidqom, a bilingual AI newsroom that ranks</h1>
+<p class="lead">How a two-language technology publication was designed so that 145 articles behave like one authoritative topic cluster instead of 145 orphan pages.</p>
+<h2>The problem</h2>
+<p>Independent tech publications fail for three predictable reasons. They publish too slowly to stay relevant in an AI news cycle measured in hours. They publish in one language and lose the entire Arabic-speaking technical audience. And they publish flat pages with no structured data, so search engines never understand what the site is actually an authority on.</p>
+<h2>The solution</h2>
+<ul>
+<li><strong>Multi-agent editorial pipeline</strong> — research, writing, fact-checking and SEO structuring are separate agents with separate contracts, so a failure in one is caught by the next.</li>
+<li><strong>Claim-to-source binding</strong> — the fact-check stage rejects any sentence carrying a number or attribution that is not present in the evidence set.</li>
+<li><strong>Entity graph</strong> — companies, people, products and places are extracted per story and given hub pages, converting isolated articles into a linked cluster.</li>
+<li><strong>Bilingual by construction</strong> — the Arabic edition is written natively with RTL layout and hreflang pairing, not machine-translated after the fact.</li>
+<li><strong>Schema at publish time</strong> — Article, Organization, BreadcrumbList and FAQPage JSON-LD are generated as part of publication, never retrofitted.</li>
+</ul>
+<h2>Results</h2>
+<table><tr><th>Metric</th><th>Outcome</th></tr>
+<tr><td>Published stories</td><td>145+ across two editions</td></tr>
+<tr><td>Languages</td><td>2 (English, Arabic) with hreflang pairing</td></tr>
+<tr><td>Company hubs</td><td>11 tracked AI labs and providers</td></tr>
+<tr><td>Editorial verticals</td><td>9, refreshed daily</td></tr>
+<tr><td>Time from source to publish</td><td>Hours, not days</td></tr></table>
+<h2>What I would build next</h2>
+<p>A public evidence viewer per article, so any reader can open the source set behind a claim; a freshness agent that re-verifies older guides against current tool versions; and per-entity RSS so specialists can follow a single company rather than the whole feed.</p>
+<p><a class="btn primary" href="https://tidqom.com/">See it live →</a> <a class="btn" href="articles.html">Read the articles</a></p>
+</article></div>
+
+<footer><div class="wrap">© 2026 <strong>Majid Al-Sakani</strong> — Tidqom platform documentation & engineering · <a href="https://github.com/majid-alsakani/tidqom">GitHub</a> · <a href="https://tidqom.com/">tidqom.com</a></div></footer>
+<script src="assets/app.js"></script>
+</body></html>

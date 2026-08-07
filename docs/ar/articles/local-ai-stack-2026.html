@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>تشغيل الذكاء الاصطناعي محليًا في 2026: أولاما وكرت الشاشة والأخطاء التي تسرق أسبوعك | Tidqom</title>
+<meta name="description" content="دليل عملي لتشغيل نماذج اللغة على جهازك: تمرير كرت الشاشة في WSL2، شبكات دوكر مع أولاما، مقايضات الضغط الكمي، وأكثر الأعطال استهلاكًا للوقت."/>
+<meta name="keywords" content="الذكاء الاصطناعي المحلي, أولاما, تشغيل نموذج لغوي محليًا, WSL2 كرت الشاشة, دوكر أولاما, استضافة ذاتية, نماذج مفتوحة المصدر, وكيل ذكاء اصطناعي محلي"/>
+<meta name="author" content="Majid Al-Sakani"/>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"/>
+<link rel="canonical" href="https://majid-alsakani.github.io/tidqom/ar/articles/local-ai-stack-2026.html"/>
+
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="تشغيل الذكاء الاصطناعي محليًا في 2026: أولاما وكرت الشاشة والأخطاء التي تسرق أسبوعك | Tidqom"/>
+<meta property="og:description" content="دليل عملي لتشغيل نماذج اللغة على جهازك: تمرير كرت الشاشة في WSL2، شبكات دوكر مع أولاما، مقايضات الضغط الكمي، وأكثر الأعطال استهلاكًا للوقت."/>
+<meta property="og:url" content="https://majid-alsakani.github.io/tidqom/ar/articles/local-ai-stack-2026.html"/>
+<meta property="og:site_name" content="Tidqom"/>
+<meta property="og:image" content="https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="تشغيل الذكاء الاصطناعي محليًا في 2026: أولاما وكرت الشاشة والأخطاء التي تسرق أسبوعك | Tidqom"/>
+<meta name="twitter:description" content="دليل عملي لتشغيل نماذج اللغة على جهازك: تمرير كرت الشاشة في WSL2، شبكات دوكر مع أولاما، مقايضات الضغط الكمي، وأكثر الأعطال استهلاكًا للوقت."/>
+<meta name="twitter:image" content="https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"/>
+<link rel="stylesheet" href="../../assets/style.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "تشغيل الذكاء الاصطناعي محليًا في 2026: أولاما وكرت الشاشة والأخطاء التي تسرق أسبوعك", "description": "دليل عملي لتشغيل نماذج اللغة على جهازك: تمرير كرت الشاشة في WSL2، شبكات دوكر مع أولاما، مقايضات الضغط الكمي، وأكثر الأعطال استهلاكًا للوقت.", "inLanguage": "ar", "datePublished": "2026-08-07", "dateModified": "2026-08-07", "mainEntityOfPage": "https://majid-alsakani.github.io/tidqom/ar/articles/local-ai-stack-2026.html", "image": "https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg", "author": {"@type": "Person", "name": "Majid Al-Sakani", "url": "https://github.com/majid-alsakani"}, "publisher": {"@type": "Organization", "name": "Tidqom", "logo": {"@type": "ImageObject", "url": "https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tidqom", "item": "https://majid-alsakani.github.io/tidqom/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://majid-alsakani.github.io/tidqom/articles.html"}, {"@type": "ListItem", "position": 3, "name": "تشغيل الذكاء الاصطناعي محليًا في 2026: أولاما وكرت الشاشة والأخطاء التي تسرق أسبوعك", "item": "https://majid-alsakani.github.io/tidqom/ar/articles/local-ai-stack-2026.html"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../../index.html">TID<span>QOM</span></a><nav><a href="index.html">نظرة عامة</a><a href="index.html#architecture">المعمارية</a><a href="case-study.html">دراسة الحالة</a><a href="articles.html">المقالات</a><a href="../index.html">English</a><a href="https://tidqom.com/">الموقع المباشر</a></nav><button class="toggle" aria-label="theme">🌓</button></div></header>
+<div class="wrap"><article class="post"><h1>تشغيل الذكاء الاصطناعي محليًا في 2026: أولاما وكرت الشاشة والأخطاء التي تسرق أسبوعك</h1>
+<p class="lead">التشغيل المحلي لم يعد هواية منذ صارت النماذج المفتوحة جيدة كفاية لتحلّ محل استدعاء واجهة برمجية مدفوعة. هذه هي المنظومة، وأربعة أعطال تلتهم أغلب ساعات التصحيح.</p>
+<h2>المنظومة</h2>
+<ul><li><strong>محرك التشغيل</strong> — أولاما لإدارة النماذج وتوفير واجهة متوافقة مع OpenAI محليًا.</li>
+<li><strong>الواجهة</strong> — Open WebUI داخل دوكر، أو عميل مباشر على الواجهة البرمجية.</li>
+<li><strong>الأدوات</strong> — خوادم MCP لمنح النموذج وصولًا للملفات والأوامر بإذن صريح.</li>
+<li><strong>التسريع</strong> — كرت شاشة أصلي على لينكس، أو WSL2 مع أدوات CUDA على ويندوز.</li></ul>
+<h2>العطل الأول — Open WebUI لا يصل إلى أولاما</h2>
+<p>الحاوية تفسّر <code>localhost</code> على أنها نفسها لا الجهاز المضيف. وجّهها إلى عنوان بوابة المضيف بدل <code>127.0.0.1</code>، واجعل أولاما يستمع على <code>0.0.0.0</code>.</p>
+<h2>العطل الثاني — «لم يتم العثور على كرت متوافق» داخل WSL2</h2>
+<p>عمل <code>nvidia-smi</code> يثبت أن التعريف مرئي فقط، لا أن أدوات الحاويات مربوطة. الناقص غالبًا حزمة NVIDIA Container Toolkit مع إعادة تشغيل الخدمة — وترتيب التثبيت أهم من رقم إصدار التعريف.</p>
+<h2>العطل الثالث — بلا كرت شاشة أصلًا</h2>
+<p>نموذج بحجم 7B بضغط 4-بت يعمل بسرعة مقبولة على 16 جيجا رام مع معالج حديث. قلّل نافذة السياق قبل أن تقلّل حجم النموذج؛ السياق هو مضاعِف استهلاك الذاكرة.</p>
+<h2>العطل الرابع — مخرجات JSON غير صالحة</h2>
+<p>النماذج الصغيرة تكتب نصًا حول الـ JSON. استخدم وضع مخرجات مقيّد بمخطط بدل التحليل الدفاعي، وأعد المحاولة مرة واحدة مع تمرير رسالة الخطأ كسياق.</p>
+<h2>للمتابعة</h2>
+<p>تِدقُم تنشر أدلة عملية للتشغيل المحلي بالعربية — <a href="https://tidqom.com/ar">القسم العربي</a>.</p><p style="margin-top:34px"><a class="btn" href="../../articles.html">كل المقالات ←</a> <a class="btn primary" href="https://tidqom.com/">tidqom.com</a></p></article></div>
+<footer><div class="wrap">© 2026 <strong>Majid Al-Sakani</strong> — توثيق ومعمارية منصة تِدقُم · <a href="https://github.com/majid-alsakani/tidqom">GitHub</a> · <a href="https://tidqom.com/">tidqom.com</a></div></footer>
+<script src="../../assets/app.js"></script>
+</body></html>

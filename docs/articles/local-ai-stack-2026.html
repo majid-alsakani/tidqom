@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>The Local AI Stack in 2026: Ollama, GPUs and the Errors That Waste Your Week | Tidqom</title>
+<meta name="description" content="Running LLMs on your own hardware in 2026 — GPU passthrough in WSL2, Docker networking to Ollama, quantisation trade-offs and the failure modes that consume the most debugging time."/>
+<meta name="keywords" content="local AI, Ollama, run LLM locally, WSL2 GPU, Docker Ollama, self hosted AI, quantisation, open source LLM 2026, local AI agent, MCP"/>
+<meta name="author" content="Majid Al-Sakani"/>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"/>
+<link rel="canonical" href="https://majid-alsakani.github.io/tidqom/articles/local-ai-stack-2026.html"/>
+
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="The Local AI Stack in 2026: Ollama, GPUs and the Errors That Waste Your Week | Tidqom"/>
+<meta property="og:description" content="Running LLMs on your own hardware in 2026 — GPU passthrough in WSL2, Docker networking to Ollama, quantisation trade-offs and the failure modes that consume the most debugging time."/>
+<meta property="og:url" content="https://majid-alsakani.github.io/tidqom/articles/local-ai-stack-2026.html"/>
+<meta property="og:site_name" content="Tidqom"/>
+<meta property="og:image" content="https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="The Local AI Stack in 2026: Ollama, GPUs and the Errors That Waste Your Week | Tidqom"/>
+<meta name="twitter:description" content="Running LLMs on your own hardware in 2026 — GPU passthrough in WSL2, Docker networking to Ollama, quantisation trade-offs and the failure modes that consume the most debugging time."/>
+<meta name="twitter:image" content="https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"/>
+<link rel="stylesheet" href="../assets/style.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Local AI Stack in 2026: Ollama, GPUs and the Errors That Waste Your Week", "description": "Running LLMs on your own hardware in 2026 — GPU passthrough in WSL2, Docker networking to Ollama, quantisation trade-offs and the failure modes that consume the most debugging time.", "inLanguage": "en", "datePublished": "2026-08-07", "dateModified": "2026-08-07", "mainEntityOfPage": "https://majid-alsakani.github.io/tidqom/articles/local-ai-stack-2026.html", "image": "https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg", "author": {"@type": "Person", "name": "Majid Al-Sakani", "url": "https://github.com/majid-alsakani"}, "publisher": {"@type": "Organization", "name": "Tidqom", "logo": {"@type": "ImageObject", "url": "https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tidqom", "item": "https://majid-alsakani.github.io/tidqom/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://majid-alsakani.github.io/tidqom/articles.html"}, {"@type": "ListItem", "position": 3, "name": "The Local AI Stack in 2026: Ollama, GPUs and the Errors That Waste Your Week", "item": "https://majid-alsakani.github.io/tidqom/articles/local-ai-stack-2026.html"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../index.html">TID<span>QOM</span></a><nav><a href="../index.html">Overview</a><a href="../index.html#architecture">Architecture</a><a href="../case-study.html">Case Study</a><a href="../articles.html">Articles</a><a href="../ar/index.html">العربية</a><a href="https://tidqom.com/">Live Site</a></nav><button class="toggle" aria-label="theme">🌓</button></div></header>
+<div class="wrap"><article class="post"><h1>The local AI stack in 2026: Ollama, GPUs and the errors that waste your week</h1>
+<p class="lead">Local inference stopped being a hobby the moment open-weight models got good enough to replace an API call. Here is the stack, and the four failures that eat the most hours.</p>
+<h2>The stack</h2>
+<ul><li><strong>Runtime</strong> — Ollama for model management and a local OpenAI-compatible endpoint.</li>
+<li><strong>Interface</strong> — Open WebUI in Docker, or a direct client against the API.</li>
+<li><strong>Tooling</strong> — MCP servers to give the model filesystem and shell access under explicit permission.</li>
+<li><strong>Acceleration</strong> — native GPU on Linux, or WSL2 with the CUDA toolkit on Windows.</li></ul>
+<h2>Failure 1 — Open WebUI cannot reach Ollama</h2>
+<p>The container resolves <code>localhost</code> to itself, not the host. Point it at the host gateway address instead of <code>127.0.0.1</code>, and bind Ollama to <code>0.0.0.0</code> so it accepts connections from outside its own loopback.</p>
+<h2>Failure 2 — "no compatible GPUs were discovered" in WSL2</h2>
+<p><code>nvidia-smi</code> working proves the driver is visible, not that the container toolkit is wired up. The missing piece is almost always the NVIDIA container toolkit plus a runtime restart — install order matters more than driver version.</p>
+<h2>Failure 3 — no GPU at all</h2>
+<p>A 7B model at 4-bit quantisation runs at usable speed on 16GB of system RAM with a modern CPU. Drop the context window before you drop the model size; context is the memory multiplier.</p>
+<h2>Failure 4 — invalid JSON from tool calls</h2>
+<p>Smaller models emit prose around their JSON. Constrain with a grammar or schema-enforced output mode rather than parsing defensively, and retry once with the parse error fed back as context.</p>
+<h2>Where to follow this</h2>
+<p>Tidqom publishes hands-on local-AI troubleshooting in both languages — <a href="https://tidqom.com/category/open-source">Open Source AI</a> and the <a href="../ar/index.html">Arabic edition</a>.</p><p style="margin-top:34px"><a class="btn" href="../articles.html">← All articles</a> <a class="btn primary" href="https://tidqom.com/">tidqom.com</a></p></article></div>
+<footer><div class="wrap">© 2026 <strong>Majid Al-Sakani</strong> — Tidqom platform documentation & engineering · <a href="https://github.com/majid-alsakani/tidqom">GitHub</a> · <a href="https://tidqom.com/">tidqom.com</a></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

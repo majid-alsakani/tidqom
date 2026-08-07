@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Bilingual SEO Done Right: Ranking a Site in Arabic and English | Tidqom</title>
+<meta name="description" content="A practical guide to hreflang pairing, RTL layout, native Arabic writing versus machine translation, and the structured data that makes Google serve the right language to the right reader."/>
+<meta name="keywords" content="bilingual SEO, Arabic SEO, hreflang, RTL website, Arabic technical content, multilingual structured data, Arabic keyword research, international SEO guide"/>
+<meta name="author" content="Majid Al-Sakani"/>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"/>
+<link rel="canonical" href="https://majid-alsakani.github.io/tidqom/articles/bilingual-seo-arabic-english.html"/>
+
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Bilingual SEO Done Right: Ranking a Site in Arabic and English | Tidqom"/>
+<meta property="og:description" content="A practical guide to hreflang pairing, RTL layout, native Arabic writing versus machine translation, and the structured data that makes Google serve the right language to the right reader."/>
+<meta property="og:url" content="https://majid-alsakani.github.io/tidqom/articles/bilingual-seo-arabic-english.html"/>
+<meta property="og:site_name" content="Tidqom"/>
+<meta property="og:image" content="https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Bilingual SEO Done Right: Ranking a Site in Arabic and English | Tidqom"/>
+<meta name="twitter:description" content="A practical guide to hreflang pairing, RTL layout, native Arabic writing versus machine translation, and the structured data that makes Google serve the right language to the right reader."/>
+<meta name="twitter:image" content="https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"/>
+<link rel="stylesheet" href="../assets/style.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bilingual SEO Done Right: Ranking a Site in Arabic and English", "description": "A practical guide to hreflang pairing, RTL layout, native Arabic writing versus machine translation, and the structured data that makes Google serve the right language to the right reader.", "inLanguage": "en", "datePublished": "2026-08-07", "dateModified": "2026-08-07", "mainEntityOfPage": "https://majid-alsakani.github.io/tidqom/articles/bilingual-seo-arabic-english.html", "image": "https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg", "author": {"@type": "Person", "name": "Majid Al-Sakani", "url": "https://github.com/majid-alsakani"}, "publisher": {"@type": "Organization", "name": "Tidqom", "logo": {"@type": "ImageObject", "url": "https://tidqom.com/assets/hero-bg-hsv7m2sh.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tidqom", "item": "https://majid-alsakani.github.io/tidqom/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://majid-alsakani.github.io/tidqom/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Bilingual SEO Done Right: Ranking a Site in Arabic and English", "item": "https://majid-alsakani.github.io/tidqom/articles/bilingual-seo-arabic-english.html"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../index.html">TID<span>QOM</span></a><nav><a href="../index.html">Overview</a><a href="../index.html#architecture">Architecture</a><a href="../case-study.html">Case Study</a><a href="../articles.html">Articles</a><a href="../ar/index.html">العربية</a><a href="https://tidqom.com/">Live Site</a></nav><button class="toggle" aria-label="theme">🌓</button></div></header>
+<div class="wrap"><article class="post"><h1>Bilingual SEO done right: ranking a site in Arabic and English</h1>
+<p class="lead">Most bilingual sites lose both audiences. The Arabic version is machine-translated, the hreflang tags are wrong, and Google ends up treating one language as a duplicate of the other.</p>
+<h2>Pair every page, in both directions</h2>
+<p>An Arabic page must declare its English counterpart and the English page must declare the Arabic one. One-directional hreflang is ignored. Add <code>x-default</code> pointing at the language you want served to unmatched locales.</p>
+<h2>Write Arabic natively, never translate it</h2>
+<p>Arabic technical search behaves differently. Readers search transliterated tool names next to Arabic verbs — «أخطاء أولاما»، «تشغيل نموذج محلي». A translated English article never contains those phrasings, so it never matches the query, regardless of how clean the translation reads.</p>
+<h2>RTL is a layout problem, not a text-direction attribute</h2>
+<p>Setting <code>dir="rtl"</code> is the first five percent. Logical CSS properties (<code>margin-inline-start</code>, <code>text-align:start</code>), mirrored icons and correct number/date rendering are the rest. A broken RTL layout raises bounce rate, and bounce rate is a ranking input.</p>
+<h2>Structured data per language</h2>
+<p>Emit <code>inLanguage</code> on every Article node and keep breadcrumb names in the page's own language. Mixed-language schema confuses entity resolution.</p>
+<h2>One sitemap, both languages</h2>
+<p>List every URL from both editions in a single sitemap with hreflang alternates, then submit it once in Search Console. Splitting sitemaps per language slows discovery without any benefit.</p>
+<h2>Applied example</h2>
+<p>Tidqom runs both editions from one pipeline with per-language writer agents. See <a href="../case-study.html">the full case study</a> or the <a href="../ar/index.html">Arabic edition</a>.</p><p style="margin-top:34px"><a class="btn" href="../articles.html">← All articles</a> <a class="btn primary" href="https://tidqom.com/">tidqom.com</a></p></article></div>
+<footer><div class="wrap">© 2026 <strong>Majid Al-Sakani</strong> — Tidqom platform documentation & engineering · <a href="https://github.com/majid-alsakani/tidqom">GitHub</a> · <a href="https://tidqom.com/">tidqom.com</a></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>
