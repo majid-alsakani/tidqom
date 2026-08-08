@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="google-site-verification" content="HIClLcE078yxVCPtmDK58sQ6r2YtCtYg_ggzSwcet84" />
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>RAG vs Fine-Tuning in 2026: How to Choose Without Wasting a Quarter | Tidqom</title>
+<meta name="description" content="A decision framework for retrieval-augmented generation versus fine-tuning — cost, freshness, hallucination control, chunking, evaluation, and the hybrid setup most teams end up with."/>
+<meta name="keywords" content="RAG vs fine-tuning, retrieval augmented generation, fine-tuning LLM, vector database, embeddings, chunking strategy, hallucination reduction, LoRA, RAG evaluation, enterprise AI"/>
+<meta name="author" content="Majid Al-Sakani"/>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"/>
+<link rel="canonical" href="https://majid-alsakani.github.io/tidqom/articles/rag-vs-fine-tuning.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="RAG vs Fine-Tuning in 2026: How to Choose Without Wasting a Quarter | Tidqom"/>
+<meta property="og:description" content="A decision framework for retrieval-augmented generation versus fine-tuning — cost, freshness, hallucination control, chunking, evaluation, and the hybrid setup most teams end up with."/>
+<meta property="og:url" content="https://majid-alsakani.github.io/tidqom/articles/rag-vs-fine-tuning.html"/>
+<meta property="og:site_name" content="Tidqom"/>
+<meta property="og:image" content="https://majid-alsakani.github.io/tidqom/assets/img/rag-vs-finetune.jpg"/>
+<meta property="article:published_time" content="2026-08-08"/>
+<meta property="article:author" content="Majid Al-Sakani"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="RAG vs Fine-Tuning in 2026: How to Choose Without Wasting a Quarter | Tidqom"/>
+<meta name="twitter:description" content="A decision framework for retrieval-augmented generation versus fine-tuning — cost, freshness, hallucination control, chunking, evaluation, and the hybrid setup most teams end up with."/>
+<meta name="twitter:image" content="https://majid-alsakani.github.io/tidqom/assets/img/rag-vs-finetune.jpg"/>
+<link rel="stylesheet" href="../assets/style.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RAG vs Fine-Tuning in 2026: How to Choose Without Wasting a Quarter", "description": "A decision framework for retrieval-augmented generation versus fine-tuning \u2014 cost, freshness, hallucination control, chunking, evaluation, and the hybrid setup most teams end up with.", "inLanguage": "en", "datePublished": "2026-08-08", "dateModified": "2026-08-08", "mainEntityOfPage": "https://majid-alsakani.github.io/tidqom/articles/rag-vs-fine-tuning.html", "image": "https://majid-alsakani.github.io/tidqom/assets/img/rag-vs-finetune.jpg", "keywords": "RAG vs fine-tuning, retrieval augmented generation, fine-tuning LLM, vector database, embeddings, chunking strategy, hallucination reduction, LoRA, RAG evaluation, enterprise AI", "author": {"@type": "Person", "name": "Majid Al-Sakani", "url": "https://github.com/majid-alsakani"}, "publisher": {"@type": "Organization", "name": "Tidqom", "logo": {"@type": "ImageObject", "url": "https://majid-alsakani.github.io/tidqom/assets/img/rag-vs-finetune.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tidqom", "item": "https://majid-alsakani.github.io/tidqom/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://majid-alsakani.github.io/tidqom/articles.html"}, {"@type": "ListItem", "position": 3, "name": "RAG vs Fine-Tuning in 2026: How to Choose Without Wasting a Quarter", "item": "https://majid-alsakani.github.io/tidqom/articles/rag-vs-fine-tuning.html"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../index.html">TID<span>QOM</span></a><nav><a href="../index.html">Overview</a><a href="../index.html#architecture">Architecture</a><a href="../case-study.html">Case Study</a><a href="../articles.html">Articles</a><a href="../ar/index.html">العربية</a><a href="https://tidqom.com/">Live Site</a></nav><button class="toggle" aria-label="theme">🌓</button></div></header>
+<div class="wrap"><article class="post">
+<h1>RAG vs fine-tuning: how to choose without wasting a quarter</h1>
+<p class="meta" style="opacity:.7;font-size:14px">By <strong>Majid Al-Sakani</strong> · Published 2026-08-08 · Tidqom Engineering</p>
+<img src="../assets/img/rag-vs-finetune.jpg" alt="RAG vs fine-tuning: how to choose without wasting a quarter" width="1200" height="630" style="width:100%;height:auto;border-radius:14px;margin:18px 0"/>
+<p class="lead">Retrieval changes what the model knows. Fine-tuning changes how the model behaves. Teams that confuse the two spend a quarter solving the wrong problem.</p>
+
+<h2>1. The one-line rule</h2>
+<p>If the gap is <em>knowledge</em>, use retrieval. If the gap is <em>format, tone or task behaviour</em>, fine-tune. A model that does not know your 2026 pricing needs documents, not gradient updates. A model that keeps writing marketing fluff when you want terse bullet points needs examples, not a vector store.</p>
+<h2>2. Why RAG wins the default</h2>
+<p>Retrieval is cheaper to build, instantly updatable, auditable — you can show the source next to the claim — and it degrades gracefully. Fine-tuning bakes knowledge into weights, which means every content update becomes a retraining job and every hallucination becomes untraceable.</p>
+<h2>3. The parts of RAG that actually determine quality</h2>
+<ul>
+<li><strong>Chunking</strong> — semantic or heading-aware chunks of 300–800 tokens with overlap beat fixed character splits. Bad chunking is the number one cause of "the answer was in the docs but the bot missed it".</li>
+<li><strong>Hybrid search</strong> — dense embeddings plus BM25 keyword search. Pure vector search fails on exact identifiers, error codes and product names.</li>
+<li><strong>Reranking</strong> — retrieve 50, rerank to 5. A cross-encoder reranker is usually a bigger quality gain than upgrading the generation model.</li>
+<li><strong>Citation binding</strong> — force the model to attach a chunk ID to each claim, then drop unbound sentences. This is how you make hallucination measurable instead of anecdotal.</li>
+</ul>
+<h2>4. When fine-tuning is genuinely correct</h2>
+<p>Fine-tune when you need a consistent output shape at scale, when latency or cost demands a small model doing one job well, when you have a domain language the base model mangles, or when your prompts have grown past two thousand tokens of instructions. LoRA and QLoRA make this affordable — the expensive part is dataset curation, not GPUs.</p>
+<h2>5. The hybrid almost everyone lands on</h2>
+<p>A small fine-tuned model that has learned the house style and output schema, fed by a retrieval layer that supplies current facts. The fine-tune handles behaviour, retrieval handles truth, and the two are versioned independently so you can roll one back without the other.</p>
+<h2>6. Evaluate before you migrate</h2>
+<p>Build a fifty-question golden set with expected answers and required source documents. Measure answer accuracy, citation precision, and retrieval recall separately — a system can have perfect retrieval and terrible answers, and the fix for each is in a different file.</p>
+<h2>7. Cost reality</h2>
+<p>A RAG stack's recurring cost is embeddings plus vector storage plus a larger prompt on every call. A fine-tune's recurring cost is near zero inference savings against a fixed training bill each time the data changes. Model the two over twelve months, not one week; the crossover is usually further out than vendors imply.</p>
+<p>Related reading: <a href="open-source-llms-2026.html">choosing an open-source model</a> and <a href="automated-fact-checking.html">automated fact-checking pipelines</a>.</p>
+
+<p style="margin-top:34px"><a class="btn" href="../articles.html">← All articles</a> <a class="btn primary" href="https://tidqom.com/">tidqom.com</a></p>
+</article></div>
+<footer><div class="wrap">© 2026 <strong>Majid Al-Sakani</strong> — Tidqom platform documentation & engineering · <a href="https://github.com/majid-alsakani/tidqom">GitHub</a> · <a href="https://tidqom.com/">tidqom.com</a></div></footer><script src="../assets/app.js"></script>
+</body></html>

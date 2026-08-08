@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="google-site-verification" content="HIClLcE078yxVCPtmDK58sQ6r2YtCtYg_ggzSwcet84" />
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AI Agents in 2026: Architectures, Tool Calling and What Actually Ships | Tidqom</title>
+<meta name="description" content="A practical guide to AI agent architectures in 2026 — planner/executor/critic loops, tool calling, memory, evaluation and the failure modes that keep agents out of production."/>
+<meta name="keywords" content="AI agents 2026, AI agent architecture, tool calling, planner executor critic, LLM agents, autonomous agents, agent memory, agent evaluation, AI agent framework, multi-agent systems"/>
+<meta name="author" content="Majid Al-Sakani"/>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"/>
+<link rel="canonical" href="https://majid-alsakani.github.io/tidqom/articles/ai-agents-2026-guide.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="AI Agents in 2026: Architectures, Tool Calling and What Actually Ships | Tidqom"/>
+<meta property="og:description" content="A practical guide to AI agent architectures in 2026 — planner/executor/critic loops, tool calling, memory, evaluation and the failure modes that keep agents out of production."/>
+<meta property="og:url" content="https://majid-alsakani.github.io/tidqom/articles/ai-agents-2026-guide.html"/>
+<meta property="og:site_name" content="Tidqom"/>
+<meta property="og:image" content="https://majid-alsakani.github.io/tidqom/assets/img/ai-agents.jpg"/>
+<meta property="article:published_time" content="2026-08-08"/>
+<meta property="article:author" content="Majid Al-Sakani"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="AI Agents in 2026: Architectures, Tool Calling and What Actually Ships | Tidqom"/>
+<meta name="twitter:description" content="A practical guide to AI agent architectures in 2026 — planner/executor/critic loops, tool calling, memory, evaluation and the failure modes that keep agents out of production."/>
+<meta name="twitter:image" content="https://majid-alsakani.github.io/tidqom/assets/img/ai-agents.jpg"/>
+<link rel="stylesheet" href="../assets/style.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI Agents in 2026: Architectures, Tool Calling and What Actually Ships", "description": "A practical guide to AI agent architectures in 2026 \u2014 planner/executor/critic loops, tool calling, memory, evaluation and the failure modes that keep agents out of production.", "inLanguage": "en", "datePublished": "2026-08-08", "dateModified": "2026-08-08", "mainEntityOfPage": "https://majid-alsakani.github.io/tidqom/articles/ai-agents-2026-guide.html", "image": "https://majid-alsakani.github.io/tidqom/assets/img/ai-agents.jpg", "keywords": "AI agents 2026, AI agent architecture, tool calling, planner executor critic, LLM agents, autonomous agents, agent memory, agent evaluation, AI agent framework, multi-agent systems", "author": {"@type": "Person", "name": "Majid Al-Sakani", "url": "https://github.com/majid-alsakani"}, "publisher": {"@type": "Organization", "name": "Tidqom", "logo": {"@type": "ImageObject", "url": "https://majid-alsakani.github.io/tidqom/assets/img/ai-agents.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tidqom", "item": "https://majid-alsakani.github.io/tidqom/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://majid-alsakani.github.io/tidqom/articles.html"}, {"@type": "ListItem", "position": 3, "name": "AI Agents in 2026: Architectures, Tool Calling and What Actually Ships", "item": "https://majid-alsakani.github.io/tidqom/articles/ai-agents-2026-guide.html"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../index.html">TID<span>QOM</span></a><nav><a href="../index.html">Overview</a><a href="../index.html#architecture">Architecture</a><a href="../case-study.html">Case Study</a><a href="../articles.html">Articles</a><a href="../ar/index.html">العربية</a><a href="https://tidqom.com/">Live Site</a></nav><button class="toggle" aria-label="theme">🌓</button></div></header>
+<div class="wrap"><article class="post">
+<h1>AI agents in 2026: architectures, tool calling and what actually ships</h1>
+<p class="meta" style="opacity:.7;font-size:14px">By <strong>Majid Al-Sakani</strong> · Published 2026-08-08 · Tidqom Engineering</p>
+<img src="../assets/img/ai-agents.jpg" alt="AI agents in 2026: architectures, tool calling and what actually ships" width="1200" height="630" style="width:100%;height:auto;border-radius:14px;margin:18px 0"/>
+<p class="lead">Most agent demos work once on stage and fail twice in production. The difference is never the model — it is the loop around it.</p>
+
+<h2>1. The four parts every working agent has</h2>
+<p>Strip away the branding and every production agent in 2026 is the same four components: a <strong>planner</strong> that turns a goal into ordered steps, an <strong>executor</strong> that calls tools, a <strong>critic</strong> that judges each result, and a <strong>memory</strong> that carries state between steps. Frameworks differ only in how much of that they hide from you.</p>
+<h2>2. Planning: structured output beats chain-of-thought prose</h2>
+<p>Ask a model to "think step by step" and you get prose you cannot execute. Ask it for a JSON plan with a fixed schema — <code>{step, tool, args, success_criteria}</code> — and you get something a runtime can validate, retry and log. Schema-constrained planning is the single biggest reliability jump available for free.</p>
+<h2>3. Tool calling: one uniform interface, narrow contracts</h2>
+<p>A tool registry should expose every capability behind an identical signature: name, JSON schema for arguments, and a typed result envelope containing <code>ok</code>, <code>data</code> and <code>error</code>. Tools that raise instead of returning structured errors break the critic, because the critic can no longer tell "the search returned nothing" from "the API key expired".</p>
+<h2>4. The critic loop is what separates a demo from a product</h2>
+<p>After each step the critic answers three questions: did the tool succeed, does the result satisfy the step's success criteria, and does the remaining plan still make sense? A failed step should trigger a bounded revision — replan from the current state, do not restart. Without a hard <code>MAX_STEPS</code> ceiling, an agent that cannot solve a task will happily burn your entire budget proving it.</p>
+<h2>5. Memory: scoped, expiring, never shared</h2>
+<p>Session memory keyed by <code>session_id</code> with a TTL covers ninety per cent of real use. Vector memory only earns its complexity when the agent must recall facts across sessions. The most common security bug in agent products is memory that leaks between users because the key was the model, not the session.</p>
+<h2>6. Evaluation: golden tasks, not vibes</h2>
+<p>Keep a frozen set of goals with known-good outcomes and run it on every prompt change. Track three numbers: task success rate, average steps to success, and cost per successful task. A prompt tweak that lifts success by two points while doubling steps is a regression, and you will not notice it without the second number.</p>
+<h2>7. The failure modes that keep agents out of production</h2>
+<ul>
+<li><strong>Silent tool drift</strong> — an upstream API changes a field and the agent invents plausible values instead of failing loudly.</li>
+<li><strong>Loop lock</strong> — the critic and planner disagree forever; solved with step ceilings and a revision counter.</li>
+<li><strong>Context bloat</strong> — every step appends full tool output until the window overflows; summarise results before they enter the next prompt.</li>
+<li><strong>Unbounded permissions</strong> — an agent with a write-capable database tool and no confirmation gate is an incident waiting for a date.</li>
+</ul>
+<h2>8. What we run</h2>
+<p>Tidqom's editorial pipeline is exactly this shape: research, writer, fact-check and SEO agents behind a uniform registry, a critic between every hand-off, and a human as the final gate. The reasoning is streamed over Server-Sent Events so a failure is visible at the step where it happened, not in a post-mortem.</p>
+<p>Related reading: <a href="multi-agent-newsroom.html">the multi-agent editorial pipeline</a> and <a href="llm-cost-optimization.html">cutting LLM cost per task</a>.</p>
+
+<p style="margin-top:34px"><a class="btn" href="../articles.html">← All articles</a> <a class="btn primary" href="https://tidqom.com/">tidqom.com</a></p>
+</article></div>
+<footer><div class="wrap">© 2026 <strong>Majid Al-Sakani</strong> — Tidqom platform documentation & engineering · <a href="https://github.com/majid-alsakani/tidqom">GitHub</a> · <a href="https://tidqom.com/">tidqom.com</a></div></footer><script src="../assets/app.js"></script>
+</body></html>

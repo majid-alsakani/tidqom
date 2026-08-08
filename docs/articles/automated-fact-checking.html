@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="google-site-verification" content="HIClLcE078yxVCPtmDK58sQ6r2YtCtYg_ggzSwcet84" />
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Automated Fact-Checking for AI Content: A Pipeline That Actually Catches Errors | Tidqom</title>
+<meta name="description" content="How to build an automated fact-checking layer for AI-generated content — claim extraction, source binding, contradiction detection, confidence scoring and the human review gate."/>
+<meta name="keywords" content="automated fact checking, AI hallucination detection, claim verification, AI content accuracy, source binding, editorial AI, misinformation detection, AI journalism ethics, content verification pipeline"/>
+<meta name="author" content="Majid Al-Sakani"/>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"/>
+<link rel="canonical" href="https://majid-alsakani.github.io/tidqom/articles/automated-fact-checking.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Automated Fact-Checking for AI Content: A Pipeline That Actually Catches Errors | Tidqom"/>
+<meta property="og:description" content="How to build an automated fact-checking layer for AI-generated content — claim extraction, source binding, contradiction detection, confidence scoring and the human review gate."/>
+<meta property="og:url" content="https://majid-alsakani.github.io/tidqom/articles/automated-fact-checking.html"/>
+<meta property="og:site_name" content="Tidqom"/>
+<meta property="og:image" content="https://majid-alsakani.github.io/tidqom/assets/img/fact-checking.jpg"/>
+<meta property="article:published_time" content="2026-08-08"/>
+<meta property="article:author" content="Majid Al-Sakani"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Automated Fact-Checking for AI Content: A Pipeline That Actually Catches Errors | Tidqom"/>
+<meta name="twitter:description" content="How to build an automated fact-checking layer for AI-generated content — claim extraction, source binding, contradiction detection, confidence scoring and the human review gate."/>
+<meta name="twitter:image" content="https://majid-alsakani.github.io/tidqom/assets/img/fact-checking.jpg"/>
+<link rel="stylesheet" href="../assets/style.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Automated Fact-Checking for AI Content: A Pipeline That Actually Catches Errors", "description": "How to build an automated fact-checking layer for AI-generated content \u2014 claim extraction, source binding, contradiction detection, confidence scoring and the human review gate.", "inLanguage": "en", "datePublished": "2026-08-08", "dateModified": "2026-08-08", "mainEntityOfPage": "https://majid-alsakani.github.io/tidqom/articles/automated-fact-checking.html", "image": "https://majid-alsakani.github.io/tidqom/assets/img/fact-checking.jpg", "keywords": "automated fact checking, AI hallucination detection, claim verification, AI content accuracy, source binding, editorial AI, misinformation detection, AI journalism ethics, content verification pipeline", "author": {"@type": "Person", "name": "Majid Al-Sakani", "url": "https://github.com/majid-alsakani"}, "publisher": {"@type": "Organization", "name": "Tidqom", "logo": {"@type": "ImageObject", "url": "https://majid-alsakani.github.io/tidqom/assets/img/fact-checking.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tidqom", "item": "https://majid-alsakani.github.io/tidqom/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://majid-alsakani.github.io/tidqom/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Automated Fact-Checking for AI Content: A Pipeline That Actually Catches Errors", "item": "https://majid-alsakani.github.io/tidqom/articles/automated-fact-checking.html"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../index.html">TID<span>QOM</span></a><nav><a href="../index.html">Overview</a><a href="../index.html#architecture">Architecture</a><a href="../case-study.html">Case Study</a><a href="../articles.html">Articles</a><a href="../ar/index.html">العربية</a><a href="https://tidqom.com/">Live Site</a></nav><button class="toggle" aria-label="theme">🌓</button></div></header>
+<div class="wrap"><article class="post">
+<h1>Automated fact-checking for AI content: a pipeline that actually catches errors</h1>
+<p class="meta" style="opacity:.7;font-size:14px">By <strong>Majid Al-Sakani</strong> · Published 2026-08-08 · Tidqom Engineering</p>
+<img src="../assets/img/fact-checking.jpg" alt="Automated fact-checking for AI content: a pipeline that actually catches errors" width="1200" height="630" style="width:100%;height:auto;border-radius:14px;margin:18px 0"/>
+<p class="lead">A model cannot fact-check itself with a prompt that says &#x27;be accurate&#x27;. Verification has to be a separate stage with its own inputs, its own incentives and its own veto.</p>
+
+<h2>1. Extract claims before you verify anything</h2>
+<p>The first stage takes the draft and emits a list of atomic, checkable claims: one subject, one assertion, one value. "The company raised a large round recently" is not checkable. "Company X raised $40M in a Series B announced on 12 March 2026" is. Claims that cannot be atomised are usually opinion — flag them as such rather than trying to verify them.</p>
+<h2>2. Bind every claim to a source span</h2>
+<p>Each claim must point at a specific passage in a specific retrieved document, not at a whole URL. Span-level binding is what turns "the model said the source supports this" into something a human can audit in five seconds. Unbound claims have exactly three fates: delete, rewrite as attributed opinion, or send back for more research.</p>
+<h2>3. Detect contradiction, not just support</h2>
+<p>Support-only checking is easy to fool — a model will find something vaguely agreeable in any document. Run the claim against the evidence set a second time asking specifically for contradicting passages. A claim with both support and contradiction is the most valuable output the pipeline produces, because that is where real reporting begins.</p>
+<h2>4. Score confidence with explicit rules</h2>
+<p>Combine source count, source authority tier, recency, and claim-type risk into a numeric score. Numbers, dates, names, quotes and safety claims carry the highest risk weight. Publish thresholds: below a floor, the piece cannot leave the queue no matter how good it reads.</p>
+<h2>5. Make the checker adversarial</h2>
+<p>Give the verification agent a different prompt objective from the writer — it is rewarded for finding faults, not for producing publishable text. Use a different model where you can. Two models with the same training biases will agree on the same mistakes.</p>
+<h2>6. Keep the human gate cheap, not optional</h2>
+<p>The point of automation is to hand the editor a diff: claims, sources, confidence scores and the three sentences that need attention. Review that takes ninety seconds gets done. Review that means re-reading the whole article does not, and that is how automated newsrooms lose their credibility in a single week.</p>
+<h2>7. Measure the checker itself</h2>
+<p>Seed deliberately corrupted drafts — wrong dates, swapped names, inflated numbers — into the queue and measure catch rate. A fact-checking stage without its own test set is a comfort blanket, not a control.</p>
+<p>Related reading: <a href="multi-agent-newsroom.html">the multi-agent editorial pipeline</a> and <a href="ai-agents-2026-guide.html">agent architectures in 2026</a>.</p>
+
+<p style="margin-top:34px"><a class="btn" href="../articles.html">← All articles</a> <a class="btn primary" href="https://tidqom.com/">tidqom.com</a></p>
+</article></div>
+<footer><div class="wrap">© 2026 <strong>Majid Al-Sakani</strong> — Tidqom platform documentation & engineering · <a href="https://github.com/majid-alsakani/tidqom">GitHub</a> · <a href="https://tidqom.com/">tidqom.com</a></div></footer><script src="../assets/app.js"></script>
+</body></html>

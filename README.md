@@ -160,3 +160,33 @@ Tidqom brand, editorial content and platform design © 2026 **Majid Al-Sakani**.
 **© 2026 Majid Al-Sakani — ماجد السكني** · [GitHub](https://github.com/majid-alsakani) · [Portfolio](https://majid-alsakani.github.io/majid-alsakani-portfolio/) · [tidqom.com](https://tidqom.com/)
 
 </div>
+
+<!-- EN-ARTICLES -->
+## 📚 English Engineering Articles
+
+| Article | Focus |
+| --- | --- |
+| [AI Agents in 2026: Architectures, Tool Calling and What Actually Ships](https://majid-alsakani.github.io/tidqom/articles/ai-agents-2026-guide.html) | planner / executor / critic, tool registries, agent memory |
+| [RAG vs Fine-Tuning: How to Choose Without Wasting a Quarter](https://majid-alsakani.github.io/tidqom/articles/rag-vs-fine-tuning.html) | retrieval, chunking, reranking, LoRA economics |
+| [Choosing an Open-Source LLM in 2026](https://majid-alsakani.github.io/tidqom/articles/open-source-llms-2026.html) | VRAM maths, quantisation, licensing, vLLM vs Ollama |
+| [Automated Fact-Checking for AI Content](https://majid-alsakani.github.io/tidqom/articles/automated-fact-checking.html) | claim extraction, source binding, contradiction detection |
+| [Technical SEO for News Sites](https://majid-alsakani.github.io/tidqom/articles/news-seo-technical-guide.html) | indexing speed, entities, Discover, Core Web Vitals |
+| [Cutting LLM Costs by 80%](https://majid-alsakani.github.io/tidqom/articles/llm-cost-optimization.html) | prompt caching, routing, semantic cache, batching |
+| [How a Multi-Agent Editorial Pipeline Produces Trustworthy Tech News](https://majid-alsakani.github.io/tidqom/articles/multi-agent-newsroom.html) | editorial agents |
+| [Bilingual SEO Done Right](https://majid-alsakani.github.io/tidqom/articles/bilingual-seo-arabic-english.html) | hreflang, RTL, Arabic search |
+| [The Local AI Stack in 2026](https://majid-alsakani.github.io/tidqom/articles/local-ai-stack-2026.html) | Ollama, WSL2, GPUs |
+
+<details>
+<summary><b>Search keywords / كلمات مفتاحية</b></summary>
+
+AI agents 2026 · AI agent architecture · tool calling · planner executor critic · multi-agent systems · LLM orchestration ·
+RAG · retrieval augmented generation · vector database · embeddings · chunking strategy · reranking · hybrid search ·
+fine-tuning · LoRA · QLoRA · open source LLM · quantisation · GGUF · VRAM requirements · self hosted LLM · Ollama · vLLM ·
+local inference · AI hallucination detection · automated fact checking · claim verification · AI journalism ·
+AI newsroom · editorial automation · content verification pipeline · technical SEO · news sitemap · Google Discover ·
+Article structured data · JSON-LD · entity SEO · topical authority · crawl budget · Core Web Vitals · bilingual SEO ·
+hreflang · Arabic SEO · RTL web design · LLM cost optimization · prompt caching · model routing · semantic cache ·
+token optimization · batching LLM requests · AI infrastructure · Python · FastAPI · Django · React · Majid Al-Sakani · ماجد السكني · Tidqom
+
+</details>
+<!-- /EN-ARTICLES -->

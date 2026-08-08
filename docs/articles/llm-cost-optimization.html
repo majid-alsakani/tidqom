@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="google-site-verification" content="HIClLcE078yxVCPtmDK58sQ6r2YtCtYg_ggzSwcet84" />
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cutting LLM Costs by 80%: Caching, Routing, Batching and Prompt Discipline | Tidqom</title>
+<meta name="description" content="Practical techniques to reduce large language model spend in production — prompt caching, model routing, semantic caching, batching, output limits and per-task cost tracking."/>
+<meta name="keywords" content="LLM cost optimization, reduce AI API costs, prompt caching, model routing, semantic cache, token optimization, batching LLM requests, AI infrastructure cost, cost per task"/>
+<meta name="author" content="Majid Al-Sakani"/>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"/>
+<link rel="canonical" href="https://majid-alsakani.github.io/tidqom/articles/llm-cost-optimization.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Cutting LLM Costs by 80%: Caching, Routing, Batching and Prompt Discipline | Tidqom"/>
+<meta property="og:description" content="Practical techniques to reduce large language model spend in production — prompt caching, model routing, semantic caching, batching, output limits and per-task cost tracking."/>
+<meta property="og:url" content="https://majid-alsakani.github.io/tidqom/articles/llm-cost-optimization.html"/>
+<meta property="og:site_name" content="Tidqom"/>
+<meta property="og:image" content="https://majid-alsakani.github.io/tidqom/assets/img/llm-cost.jpg"/>
+<meta property="article:published_time" content="2026-08-08"/>
+<meta property="article:author" content="Majid Al-Sakani"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Cutting LLM Costs by 80%: Caching, Routing, Batching and Prompt Discipline | Tidqom"/>
+<meta name="twitter:description" content="Practical techniques to reduce large language model spend in production — prompt caching, model routing, semantic caching, batching, output limits and per-task cost tracking."/>
+<meta name="twitter:image" content="https://majid-alsakani.github.io/tidqom/assets/img/llm-cost.jpg"/>
+<link rel="stylesheet" href="../assets/style.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cutting LLM Costs by 80%: Caching, Routing, Batching and Prompt Discipline", "description": "Practical techniques to reduce large language model spend in production \u2014 prompt caching, model routing, semantic caching, batching, output limits and per-task cost tracking.", "inLanguage": "en", "datePublished": "2026-08-08", "dateModified": "2026-08-08", "mainEntityOfPage": "https://majid-alsakani.github.io/tidqom/articles/llm-cost-optimization.html", "image": "https://majid-alsakani.github.io/tidqom/assets/img/llm-cost.jpg", "keywords": "LLM cost optimization, reduce AI API costs, prompt caching, model routing, semantic cache, token optimization, batching LLM requests, AI infrastructure cost, cost per task", "author": {"@type": "Person", "name": "Majid Al-Sakani", "url": "https://github.com/majid-alsakani"}, "publisher": {"@type": "Organization", "name": "Tidqom", "logo": {"@type": "ImageObject", "url": "https://majid-alsakani.github.io/tidqom/assets/img/llm-cost.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tidqom", "item": "https://majid-alsakani.github.io/tidqom/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://majid-alsakani.github.io/tidqom/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Cutting LLM Costs by 80%: Caching, Routing, Batching and Prompt Discipline", "item": "https://majid-alsakani.github.io/tidqom/articles/llm-cost-optimization.html"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../index.html">TID<span>QOM</span></a><nav><a href="../index.html">Overview</a><a href="../index.html#architecture">Architecture</a><a href="../case-study.html">Case Study</a><a href="../articles.html">Articles</a><a href="../ar/index.html">العربية</a><a href="https://tidqom.com/">Live Site</a></nav><button class="toggle" aria-label="theme">🌓</button></div></header>
+<div class="wrap"><article class="post">
+<h1>Cutting LLM costs by 80%: caching, routing, batching and prompt discipline</h1>
+<p class="meta" style="opacity:.7;font-size:14px">By <strong>Majid Al-Sakani</strong> · Published 2026-08-08 · Tidqom Engineering</p>
+<img src="../assets/img/llm-cost.jpg" alt="Cutting LLM costs by 80%: caching, routing, batching and prompt discipline" width="1200" height="630" style="width:100%;height:auto;border-radius:14px;margin:18px 0"/>
+<p class="lead">Nobody&#x27;s AI bill is high because the models are expensive. It is high because the same tokens are paid for again and again.</p>
+
+<h2>1. Measure cost per successful task, not per call</h2>
+<p>Cost per call is a vanity metric; a cheap model that fails twice before succeeding costs more than an expensive one that works first time. Instrument every request with model, input tokens, output tokens, latency, and the task outcome. Every optimisation below is unmeasurable without that table.</p>
+<h2>2. Prompt caching is the highest-leverage change</h2>
+<p>Long system prompts, tool schemas and few-shot examples are identical on every call and most providers now bill cached prefix tokens at a fraction of the normal rate. Restructure prompts so everything static sits at the front and only the variable part at the end. This alone routinely removes half a bill and takes an afternoon.</p>
+<h2>3. Route by difficulty</h2>
+<p>Send classification, extraction, routing and short summarisation to a small model; escalate only when a confidence check or schema validation fails. A two-tier router with a cheap first pass typically handles seventy to eighty per cent of traffic at a tenth of the cost, and the escalation path guarantees you do not lose quality on the hard cases.</p>
+<h2>4. Semantic caching for repeated intent</h2>
+<p>Exact-match caching catches almost nothing in natural language. Embed the request, look for a near neighbour above a similarity threshold, and reuse the stored answer with a TTL matched to how fast the underlying facts change. Support and documentation workloads are extremely repetitive; news workloads are not — cache accordingly.</p>
+<h2>5. Cap output, structure output</h2>
+<p>Output tokens usually cost several times input tokens. Set <code>max_tokens</code> deliberately, ask for JSON instead of prose when a machine consumes the result, and stop the model from restating the question. Verbosity is a line item.</p>
+<h2>6. Batch what is not interactive</h2>
+<p>Background jobs — embeddings, tagging, backfills, summarisation of archives — belong in batch endpoints where they run at a discount. Reserve real-time pricing for requests where a human is actually waiting.</p>
+<h2>7. Trim retrieval before generation</h2>
+<p>RAG bills grow through the prompt. Retrieve broadly, rerank hard, then send only the top three to five chunks. Sending twenty chunks to be safe is the most expensive habit in retrieval systems, and reranking usually improves accuracy while cutting the prompt by eighty per cent.</p>
+<h2>8. Put a budget in the loop</h2>
+<p>Agent runs need a hard token and step ceiling with a graceful degradation path — return partial results with an explanation rather than looping. Alert on cost per task rising, not on total spend; total spend rising with traffic is success, cost per task rising is a bug.</p>
+<p>Related reading: <a href="ai-agents-2026-guide.html">agent architectures</a> and <a href="open-source-llms-2026.html">self-hosting open models</a>.</p>
+
+<p style="margin-top:34px"><a class="btn" href="../articles.html">← All articles</a> <a class="btn primary" href="https://tidqom.com/">tidqom.com</a></p>
+</article></div>
+<footer><div class="wrap">© 2026 <strong>Majid Al-Sakani</strong> — Tidqom platform documentation & engineering · <a href="https://github.com/majid-alsakani/tidqom">GitHub</a> · <a href="https://tidqom.com/">tidqom.com</a></div></footer><script src="../assets/app.js"></script>
+</body></html>

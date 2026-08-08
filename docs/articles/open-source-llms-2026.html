@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="google-site-verification" content="HIClLcE078yxVCPtmDK58sQ6r2YtCtYg_ggzSwcet84" />
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Choosing an Open-Source LLM in 2026: Sizes, Quantisation and Real Trade-offs | Tidqom</title>
+<meta name="description" content="How to pick an open-source large language model for a real workload — parameter sizes, quantisation levels, VRAM maths, context windows, licensing traps and self-hosting economics."/>
+<meta name="keywords" content="open source LLM, best open source AI model 2026, quantisation GGUF, self hosted LLM, VRAM requirements, Ollama, vLLM, model licensing, local inference, LLM benchmarks"/>
+<meta name="author" content="Majid Al-Sakani"/>
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"/>
+<link rel="canonical" href="https://majid-alsakani.github.io/tidqom/articles/open-source-llms-2026.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Choosing an Open-Source LLM in 2026: Sizes, Quantisation and Real Trade-offs | Tidqom"/>
+<meta property="og:description" content="How to pick an open-source large language model for a real workload — parameter sizes, quantisation levels, VRAM maths, context windows, licensing traps and self-hosting economics."/>
+<meta property="og:url" content="https://majid-alsakani.github.io/tidqom/articles/open-source-llms-2026.html"/>
+<meta property="og:site_name" content="Tidqom"/>
+<meta property="og:image" content="https://majid-alsakani.github.io/tidqom/assets/img/open-source-llms.jpg"/>
+<meta property="article:published_time" content="2026-08-08"/>
+<meta property="article:author" content="Majid Al-Sakani"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Choosing an Open-Source LLM in 2026: Sizes, Quantisation and Real Trade-offs | Tidqom"/>
+<meta name="twitter:description" content="How to pick an open-source large language model for a real workload — parameter sizes, quantisation levels, VRAM maths, context windows, licensing traps and self-hosting economics."/>
+<meta name="twitter:image" content="https://majid-alsakani.github.io/tidqom/assets/img/open-source-llms.jpg"/>
+<link rel="stylesheet" href="../assets/style.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Choosing an Open-Source LLM in 2026: Sizes, Quantisation and Real Trade-offs", "description": "How to pick an open-source large language model for a real workload \u2014 parameter sizes, quantisation levels, VRAM maths, context windows, licensing traps and self-hosting economics.", "inLanguage": "en", "datePublished": "2026-08-08", "dateModified": "2026-08-08", "mainEntityOfPage": "https://majid-alsakani.github.io/tidqom/articles/open-source-llms-2026.html", "image": "https://majid-alsakani.github.io/tidqom/assets/img/open-source-llms.jpg", "keywords": "open source LLM, best open source AI model 2026, quantisation GGUF, self hosted LLM, VRAM requirements, Ollama, vLLM, model licensing, local inference, LLM benchmarks", "author": {"@type": "Person", "name": "Majid Al-Sakani", "url": "https://github.com/majid-alsakani"}, "publisher": {"@type": "Organization", "name": "Tidqom", "logo": {"@type": "ImageObject", "url": "https://majid-alsakani.github.io/tidqom/assets/img/open-source-llms.jpg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tidqom", "item": "https://majid-alsakani.github.io/tidqom/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://majid-alsakani.github.io/tidqom/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Choosing an Open-Source LLM in 2026: Sizes, Quantisation and Real Trade-offs", "item": "https://majid-alsakani.github.io/tidqom/articles/open-source-llms-2026.html"}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../index.html">TID<span>QOM</span></a><nav><a href="../index.html">Overview</a><a href="../index.html#architecture">Architecture</a><a href="../case-study.html">Case Study</a><a href="../articles.html">Articles</a><a href="../ar/index.html">العربية</a><a href="https://tidqom.com/">Live Site</a></nav><button class="toggle" aria-label="theme">🌓</button></div></header>
+<div class="wrap"><article class="post">
+<h1>Choosing an open-source LLM in 2026: sizes, quantisation and real trade-offs</h1>
+<p class="meta" style="opacity:.7;font-size:14px">By <strong>Majid Al-Sakani</strong> · Published 2026-08-08 · Tidqom Engineering</p>
+<img src="../assets/img/open-source-llms.jpg" alt="Choosing an open-source LLM in 2026: sizes, quantisation and real trade-offs" width="1200" height="630" style="width:100%;height:auto;border-radius:14px;margin:18px 0"/>
+<p class="lead">Leaderboards rank models. Your workload ranks them differently. Here is how to pick without trusting a benchmark you did not run.</p>
+
+<h2>1. Start from the constraint, not the leaderboard</h2>
+<p>Three constraints decide the model before quality ever enters the discussion: the VRAM you have, the latency your users will tolerate, and the licence your legal team will accept. Everything left after those filters is a small list, and the differences inside it are smaller than the marketing suggests.</p>
+<h2>2. The VRAM maths you can do in your head</h2>
+<p>Rough weights-only footprint: parameters &times; bytes per parameter. FP16 is two bytes, 8-bit is one, 4-bit is about half. So a 7B model is roughly 14&nbsp;GB at FP16, 7&nbsp;GB at Q8, and 4&nbsp;GB at Q4. Add twenty to forty per cent for the KV cache at long context. That single line of arithmetic prevents most "why is it swapping" support threads.</p>
+<h2>3. Quantisation: where quality actually breaks</h2>
+<p>Q8 is effectively lossless for most tasks. Q5 and Q4_K_M are the practical sweet spot — small measurable degradation, huge memory savings. Below 4-bit, reasoning and code generation fall off a cliff long before casual chat does, which is why a badly quantised model can feel fine in testing and fail on your hardest tickets.</p>
+<h2>4. Size tiers and what each is honestly good for</h2>
+<ul>
+<li><strong>1–3B</strong> — classification, extraction, routing, autocomplete. Runs on a laptop CPU.</li>
+<li><strong>7–14B</strong> — summarisation, drafting, RAG answering, structured output. The workhorse tier for self-hosting.</li>
+<li><strong>30–70B</strong> — multi-step reasoning, code, nuanced editorial work. Needs real GPUs or aggressive quantisation.</li>
+<li><strong>MoE architectures</strong> — large total parameters, small active set. Great throughput per dollar if you can hold the whole model in memory.</li>
+</ul>
+<h2>5. Context window is not free</h2>
+<p>A 128k advertised window does not mean useful recall at 128k. Test retrieval at the depth you actually use, and remember the KV cache grows linearly with context — long prompts cost memory and latency on every single call, not just the long ones.</p>
+<h2>6. Licences: read them before you build</h2>
+<p>"Open weights" is not "open source". Some licences cap monthly active users, restrict commercial redistribution, or forbid training other models on outputs. Apache-2.0 and MIT models remove an entire category of future legal work, and that is worth a couple of benchmark points.</p>
+<h2>7. Serving: Ollama for people, vLLM for traffic</h2>
+<p>Ollama is the fastest path from zero to a running model and is ideal for development and single-user tools. Under concurrent load you want continuous batching and paged attention — that is vLLM or TGI territory, where throughput can be several times higher on identical hardware.</p>
+<h2>8. Build your own benchmark</h2>
+<p>Take one hundred real requests from your product, define what a good answer looks like, and score candidate models blind. It takes a day and it beats every public leaderboard for your specific workload — because the leaderboard did not test your prompt, your language mix, or your output schema.</p>
+<p>Related reading: <a href="local-ai-stack-2026.html">the local AI stack and its failure modes</a> and <a href="rag-vs-fine-tuning.html">RAG versus fine-tuning</a>.</p>
+
+<p style="margin-top:34px"><a class="btn" href="../articles.html">← All articles</a> <a class="btn primary" href="https://tidqom.com/">tidqom.com</a></p>
+</article></div>
+<footer><div class="wrap">© 2026 <strong>Majid Al-Sakani</strong> — Tidqom platform documentation & engineering · <a href="https://github.com/majid-alsakani/tidqom">GitHub</a> · <a href="https://tidqom.com/">tidqom.com</a></div></footer><script src="../assets/app.js"></script>
+</body></html>
